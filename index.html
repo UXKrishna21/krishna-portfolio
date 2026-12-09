@@ -78,7 +78,8 @@ h2 em{font-style:italic}
 .card:hover::before{opacity:1}
 .card>*{position:relative}
 .thumb{height:150px;border-radius:14px;background:linear-gradient(135deg,#2c1214,#150d0d);padding:16px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;overflow:hidden;margin-bottom:16px;position:relative}
-.thumb span{position:absolute;top:8px;right:16px;font-size:54px;color:rgba(243,57,62,.55);line-height:1}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb span{position:absolute;top:8px;right:16px;z-index:1;font-size:54px;color:rgba(243,57,62,.8);line-height:1}
 .thumb i{height:8px;border-radius:4px;background:rgba(244,236,228,.13);transition:width .6s}
 .thumb i:nth-of-type(1){width:90%}.thumb i:nth-of-type(2){width:65%}.thumb i:nth-of-type(3){width:40%;background:var(--a)}
 .card:hover .thumb i:nth-of-type(3){width:85%}
@@ -109,7 +110,7 @@ footer{padding:28px 0;color:var(--m);font-size:14px;text-align:center;border-top
 .sheet p{color:#d9cfc6}
 .sheet h4{margin-top:26px}
 .sheet .btn{margin-top:26px}
-.x{position:sticky;float:right;top:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--l);background:var(--bg);color:var(--t);cursor:pointer;font-size:15px}
+.close{position:sticky;float:right;top:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--l);background:var(--bg);color:var(--t);cursor:pointer;font-size:15px}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .shots img{width:100%;border-radius:12px}
 .ph{aspect-ratio:9/14;border-radius:12px;border:1px dashed var(--l);display:grid;place-items:center;color:var(--m);font-size:13px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.02) 10px 20px)}
@@ -224,7 +225,7 @@ body::after{content:"";position:fixed;inset:0;z-index:45;pointer-events:none;opa
 #cr{width:38px;height:38px;margin:-19px;border-radius:50%;border:1.5px solid rgba(244,236,228,.5);display:grid;place-items:center;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
 #cr.mid{width:58px;height:58px;margin:-29px;border-color:var(--a)}
 #cr.big{width:82px;height:82px;margin:-41px;background:var(--a);border-color:var(--a)}
-#cr span{font:500 11px var(--mono);color:#fff;opacity:0;letter-spacing:.08em;text-transform:uppercase;transition:opacity .2s}
+#cr span{width:100%;height:100%;display:grid;place-items:center;text-align:center;line-height:1;font:500 11px var(--mono);color:#fff;opacity:0;letter-spacing:.08em;text-transform:uppercase;transition:opacity .2s}
 #cr.big span{opacity:1}
 .sv{display:flex;gap:14px;height:430px}
 .sv-p{flex:1;min-width:0;position:relative;overflow:hidden;border:1px solid var(--l);border-radius:26px;background:var(--s);padding:26px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:flex .7s cubic-bezier(.2,.8,.2,1),border-color .4s,background .4s}
@@ -275,7 +276,7 @@ body::after{content:"";position:fixed;inset:0;z-index:45;pointer-events:none;opa
 <h1 class="rv" style="--d:.1s">Hi, I’m<br><em>Krishnam.</em></h1>
 <div class="hrole rv" style="--d:.2s">UX Designer · Product &amp; SaaS · POS Systems</div><div class="rot rv" style="--d:.25s">I design <span id="rw"></span><span class="caret"></span></div>
 <p class="lead rv" style="--d:.3s">I turn complex workflows into clear, fast and scalable product experiences for retail and restaurant platforms — considered, intuitive and built for real-world speed.</p>
-<div class="btns rv" style="--d:.4s"><a class="btn p" href="#work">View my work →</a><a class="btn" href="https://www.behance.net/krishnagudla1" target="_blank" rel="noopener">Behance</a><a class="btn" href="#contact">Contact me</a></div><div class="proof rv" style="--d:.5s"><div><b>~3 yrs</b><span>in POS &amp; SaaS</span></div><div><b>6</b><span>product projects</span></div><div><b>25–30%</b><span>fewer checkout steps</span></div></div>
+<div class="btns rv" style="--d:.4s"><a class="btn p" href="#work">View my work →</a><a class="btn" href="https://www.behance.net/krishnagudla1" target="_blank" rel="noopener">Behance</a><a class="btn" href="#contact">Contact me</a></div><div class="proof rv" style="--d:.5s"><div><b>~3 yrs</b><span>in POS &amp; SaaS</span></div><div><b>7</b><span>product projects</span></div><div><b>25–30%</b><span>fewer checkout steps</span></div></div>
 </div>
 <div class="stage rv" style="--d:.25s">
 <div class="fc a">Figma<small>Primary tool</small></div>
@@ -387,26 +388,27 @@ body::after{content:"";position:fixed;inset:0;z-index:45;pointer-events:none;opa
 </main>
 <footer>© Krishnam Raju Gudla · Hyderabad, India</footer>
 
-<div class="modal" id="m"><div class="sheet"><button class="x" id="mx" aria-label="Close">✕</button><div id="mc"></div></div></div>
+<div class="modal" id="m"><div class="sheet"><button class="close" id="mx" aria-label="Close">✕</button><div id="mc"></div></div></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const AL='Alekya Tech Solutions',B=['Figma','Flutter handoff'];
 // img: add screenshot paths/data here to replace the placeholder frames
 const W=[
-{t:'Retail POS System',tag:'POS · Retail',co:AL,s:'Checkout, billing, payments and inventory in one fast flow.',d:'End-to-end workflows for product selection, billing, payment processing and inventory interaction, focused on removing unnecessary steps and simplifying cashier interactions.',o:['~25–30% fewer checkout interaction steps','~15–20% faster billing during peak hours'],tools:B,img:[]},
-{t:'Retail Admin Application',tag:'Mobile · Admin',co:AL,s:'Dashboards, reports and controls for retail operations.',d:'Admin-side mobile workflows covering user management, reporting dashboards and system controls, designed with stakeholders to support efficient decision-making.',o:['Better data visibility','Faster operational decision-making'],tools:B,img:[]},
-{t:'Restaurant POS System',tag:'POS · Restaurant',co:AL,s:'Order to kitchen to settlement, built for peak hours.',d:'Order management and transaction workflows including order creation, kitchen coordination, billing and payment settlement, optimised for faster service.',o:['~15–20% faster order processing','~1–2 minutes saved per order at peak times'],tools:B,img:[]},
-{t:'Restaurant Kiosk System',tag:'Kiosk · Self-service',co:AL,s:'Fast self-service ordering for high-traffic restaurants.',d:'Self-service kiosk experiences covering menu browsing, customisation and checkout, with interaction patterns tuned for clarity, speed and ease of use for diverse users.',o:['~20–25% shorter order placement time','~15–20% better customer throughput'],tools:B,img:[]},
-{t:'Restaurant Mobile App',tag:'Mobile · Ongoing',co:AL,s:'Ordering, tracking and payment on a scalable design system.',d:'An ongoing restaurant mobile application focused on ordering, tracking and payment flows, with scalable design systems, intuitive navigation and performance-driven user journeys.',o:['Clearer user journeys','Stronger engagement across ordering and payments'],tools:B,img:[]},
-{t:'Careerpedia EdTech Platform',tag:'SaaS · EdTech',co:'Careerpedia',s:'Course discovery and learning dashboards.',d:'User flows, interfaces and interactive prototypes for an EdTech SaaS platform, focused on course discovery and learning management, backed by user research and analytics.',o:['~15–20% increase in user engagement','More intuitive navigation and content access'],tools:['Figma','Hotjar','Google Analytics'],img:[]}
+{t:'PCH Dashboard – Enterprise POS Management Platform',tag:'SaaS · Enterprise POS',co:AL,s:'Centralized management for merchants, stores, subscriptions, employees, and POS configurations.',d:'Designed a centralized enterprise dashboard for managing merchants, stores, subscriptions, employees, roles, permissions, and POS configurations. Established structured workflows and information architecture across Super Admin and Merchant dashboards to simplify complex multi-store operations.',o:['Structured workflows across Super Admin and Merchant dashboards','Simplified complex multi-store operations with clear information architecture'],tools:B,img:['images/edtech-1.png','images/edtech-2.png','images/edtech-3.png']},
+{t:'Retail POS System',tag:'POS · Retail',co:AL,s:'Checkout, billing, payments and inventory in one fast flow.',d:'End-to-end workflows for product selection, billing, payment processing and inventory interaction, focused on removing unnecessary steps and simplifying cashier interactions.',o:['~25–30% fewer checkout interaction steps','~15–20% faster billing during peak hours'],tools:B,img:['images/pos-1.png','images/pos-2.png','images/pos-3.png']},
+{t:'Retail Admin Application',tag:'Mobile · Admin',co:AL,s:'Dashboards, reports and controls for retail operations.',d:'Admin-side mobile workflows covering user management, reporting dashboards and system controls, designed with stakeholders to support efficient decision-making.',o:['Better data visibility','Faster operational decision-making'],tools:B,img:['images/admin-1.png','images/admin-2.png','images/admin-3.png']},
+{t:'Restaurant POS System',tag:'POS · Restaurant',co:AL,s:'Order to kitchen to settlement, built for peak hours.',d:'Order management and transaction workflows including order creation, kitchen coordination, billing and payment settlement, optimised for faster service.',o:['~15–20% faster order processing','~1–2 minutes saved per order at peak times'],tools:B,img:['images/rpos-1.png','images/rpos-2.png','images/rpos-3.png']},
+{t:'Restaurant Kiosk System',tag:'Kiosk · Self-service',co:AL,s:'Fast self-service ordering for high-traffic restaurants.',d:'Self-service kiosk experiences covering menu browsing, customisation and checkout, with interaction patterns tuned for clarity, speed and ease of use for diverse users.',o:['~20–25% shorter order placement time','~15–20% better customer throughput'],tools:B,img:['images/kiosk-1.png','images/kiosk-2.png','images/kiosk-3.png']},
+{t:'Restaurant Mobile App',tag:'Mobile · Ongoing',co:AL,s:'Ordering, tracking and payment on a scalable design system.',d:'An ongoing restaurant mobile application focused on ordering, tracking and payment flows, with scalable design systems, intuitive navigation and performance-driven user journeys.',o:['Clearer user journeys','Stronger engagement across ordering and payments'],tools:B,img:['images/app-1.png','images/app-2.png','images/app-3.png']},
+{t:'Careerpedia EdTech Platform',tag:'SaaS · EdTech',co:'Careerpedia',s:'Course discovery and learning dashboards.',d:'User flows, interfaces and interactive prototypes for an EdTech SaaS platform, focused on course discovery and learning management, backed by user research and analytics.',o:['~15–20% increase in user engagement','More intuitive navigation and content access'],tools:['Figma','Hotjar','Google Analytics'],img:['images/edtech-1.png','images/edtech-2.png','images/edtech-3.png']}
 ];
-$('#grid').innerHTML=W.map((w,i)=>`<button class="card rv" style="--d:${i*.08}s" data-i="${i}"><div class="thumb"><span class="d">0${i+1}</span><i></i><i></i><i></i></div><div class="tag">${w.tag}</div><h3 class="d">${w.t}</h3><p>${w.s}</p><span class="go">View details →</span></button>`).join('');
+$('#grid').innerHTML=W.map((w,i)=>`<button class="card rv" style="--d:${i*.08}s" data-i="${i}"><div class="thumb">${w.img.length?`<img src="${w.img[0]}" alt="" loading="lazy">`:'<i></i><i></i><i></i>'}<span class="d">0${i+1}</span></div><div class="tag">${w.tag}</div><h3 class="d">${w.t}</h3><p>${w.s}</p><span class="go">View details →</span></button>`).join('');
 $('#mq').innerHTML=[0,1].map(()=>['Product Workflow Design','UX Research','Wireframing','Prototyping','Interaction Design','Information Architecture','Design Systems','Figma'].map(x=>`<span>${x}</span>`).join('')).join('');
 // modal
 const M=$('#m');
 function show(i){const w=W[i];
-const sh=w.img.length?w.img.map(s=>`<img src="${s}" alt="">`).join(''):[1,2,3].map(n=>`<div class="ph">Screen ${n}</div>`).join('');
+const sh=w.img.length?w.img.map((s,n)=>`<img src="${s}" alt="${w.t} screen ${n+1}" loading="lazy">`).join(''):[1,2,3].map(n=>`<div class="ph">Screen ${n}</div>`).join('');
 $('#mc').innerHTML=`<div class="tag">${w.tag}</div><h3 class="d">${w.t}</h3><p class="mm">${w.co} · UI/UX Designer</p><p>${w.d}</p><h4>Outcome</h4><ul>${w.o.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Tools</h4><div class="chips">${w.tools.map(x=>`<span class="chip">${x}</span>`).join('')}</div><h4>Screens</h4><div class="shots">${sh}</div><a class="btn p" href="https://www.behance.net/krishnagudla1" target="_blank" rel="noopener">Full case study on Behance →</a>`;
 M.classList.add('open');document.body.style.overflow='hidden'}
 function hide(){M.classList.remove('open');document.body.style.overflow=''}
